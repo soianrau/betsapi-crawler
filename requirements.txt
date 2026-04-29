@@ -1,0 +1,6 @@
+nodriver
+beautifulsoup4
+lxml
+fastapi
+uvicorn[standard]
+pydantic

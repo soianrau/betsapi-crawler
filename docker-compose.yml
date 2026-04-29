@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  betsapi-crawler:
+    build: .
+    container_name: betsapi-crawler
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - HEADLESS=true
+    volumes:
+      - ./output:/app/output
+    # Chrome needs more shared memory
+    shm_size: "2gb"
+    deploy:
+      resources:
+        limits:
+          memory: 4g
